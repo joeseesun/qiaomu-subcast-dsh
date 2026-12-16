@@ -72,7 +72,7 @@ try {
   const profileDir = join(directory, "profiles", profile);
   // Exercise playback in the disposable profile without a real model account.
   await writeFile(join(profileDir, "cordis.patch.yml"),
-    "- id: ui-settings-models\n  config:\n    credentialOnboarding: false\n");
+    "- id: ui-cua\n  config:\n    enabled: false\n- id: ui-settings-models\n  config:\n    credentialOnboarding: false\n- id: ui-settings-general\n  config:\n    welcomeNoticeVersion: 2026-09-28.1\n");
   const installed = join(profileDir, "node_modules", manifest.name);
   const actual = JSON.parse(await readFile(join(installed, "package.json"), "utf8"));
   assert.equal(actual.version, manifest.version);
@@ -102,7 +102,7 @@ try {
   fixture.listen(0, "127.0.0.1");
   await once(fixture, "listening");
 
-  browser = await chromium.launch();
+  browser = await chromium.launch({channel:"chromium", args:["--disable-gpu"]});
   const page = await browser.newPage({ locale: "zh-CN", viewport: {width: 1440, height: 960} });
   await page.goto(launch);
   const sidebar = page.getByRole("button", {name: "SubCast · 声渡", exact: true});
