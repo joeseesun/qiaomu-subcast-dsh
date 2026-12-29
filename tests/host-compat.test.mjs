@@ -15,5 +15,5 @@ test('release smoke uses the declared host version', () => {
   assert.equal(lock.version, manifest.version);
   assert.equal(lock.engines.dsh, manifest.engines.dsh);
   assert.ok(workflow.includes('DSH_VERSION: ' + manifest.engines.dsh));
-  assert.equal(manifest.engines.dsh, '0.4.0-rc.1');
+  assert.equal(manifest.engines.dsh, '0.4.0-rc.2');
 });
